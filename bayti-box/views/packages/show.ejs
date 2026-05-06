@@ -1,0 +1,73 @@
+<%- include('../layout', { body: `
+
+<div class="container" style="padding: 3rem 1.5rem;">
+  <a href="/packages" class="btn btn-outline mb-4">← العودة للباقات</a>
+  
+  <div class="card" style="overflow: hidden;">
+    <% if (subscription.badge_text_ar) { %>
+      <div class="package-badge badge-<%= subscription.badge_type %>" style="position: absolute; top: 2rem; left: 2rem; font-size: 1rem; padding: 0.75rem 1.5rem;"><%= subscription.badge_text_ar %></div>
+    <% } %>
+    
+    <div class="card-header text-center" style="background: linear-gradient(135deg, var(--gray-50), var(--white)); padding: 3rem 2rem;">
+      <h1 class="package-name" style="font-size: 2.5rem; margin-bottom: 1rem;"><%= subscription.name_ar %></h1>
+      <div class="package-price" style="font-size: 3.5rem;"><%= subscription.price %> <span>JOD/شهر</span></div>
+      <p class="package-target" style="font-size: 1.125rem; margin-top: 1rem;"><%= subscription.target_audience_ar %></p>
+    </div>
+    
+    <div class="card-body" style="padding: 2rem;">
+      <div class="mb-4">
+        <h3>وصف الباقة</h3>
+        <p style="color: var(--gray-600); font-size: 1.125rem;"><%= subscription.description_ar %></p>
+      </div>
+      
+      <div class="stats-grid mb-4">
+        <div class="stat-card text-center">
+          <div class="stat-value"><%= subscription.deliveries_per_week %></div>
+          <div class="stat-label">توصيلات أسبوعية</div>
+        </div>
+        <div class="stat-card text-center">
+          <div class="stat-value"><%= savings %>%</div>
+          <div class="stat-label">نسبة التوفير</div>
+        </div>
+        <div class="stat-card text-center">
+          <div class="stat-value"><%= totalValue.toFixed(2) %></div>
+          <div class="stat-label">القيمة الأصلية JOD</div>
+        </div>
+      </div>
+      
+      <h3 class="mb-3">محتويات الباقة</h3>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>المنتج</th>
+              <th>الكمية</th>
+              <th>السعر الفردي</th>
+              <th>الإجمالي</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% items.forEach(item => { %>
+              <tr>
+                <td><%= item.product_name %></td>
+                <td><%= item.quantity %></td>
+                <td><%= item.unit_price.toFixed(2) %> JOD</td>
+                <td><%= (item.unit_price * item.quantity).toFixed(2) %> JOD</td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="alert alert-success mt-4">
+        <strong>💰 وفرات <%= (totalValue - subscription.price).toFixed(2) %> JOD</strong> مع هذه الباقة!
+      </div>
+      
+      <div class="text-center mt-5">
+        <button class="btn btn-primary btn-lg" style="padding: 1rem 3rem; font-size: 1.25rem;">اشترك الآن</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+`, title: title }) %>

@@ -1,0 +1,109 @@
+<%- include('../layout', { body: `
+
+<div class="container" style="padding: 3rem 1.5rem;">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 style="margin: 0;">عناويني</h1>
+    <button class="btn btn-primary" onclick="document.getElementById('addAddressModal').style.display = 'block'">+ إضافة عنوان جديد</button>
+  </div>
+  
+  <% if (typeof addresses !== 'undefined' && addresses.length > 0) { %>
+    <div class="packages-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+      <% addresses.forEach(address => { %>
+        <div class="card <%= address.is_default ? 'popular' : '' %>" style="border: <%= address.is_default ? '2px solid var(--primary-color)' : 'none' %>;">
+          <div class="card-body">
+            <% if (address.is_default) { %>
+              <span class="badge badge-primary mb-2">العنوان الافتراضي</span>
+            <% } %>
+            
+            <h3 style="font-size: 1.125rem; margin-bottom: 0.5rem;"><%= address.governorate_name %></h3>
+            <p class="text-muted" style="margin-bottom: 0.5rem;"><%= address.area %></p>
+            <p style="font-size: 0.875rem; color: var(--gray-600);">
+              <% if (address.street) { %>شارع <%= address.street %><br><% } %>
+              <% if (address.building_number) { %>مبنى <%= address.building_number %><% } %>
+              <% if (address.apartment_number) { %>شقة <%= address.apartment_number %><% } %>
+            </p>
+            
+            <div class="d-flex gap-2 mt-3">
+              <% if (!address.is_default) { %>
+                <form method="POST" action="/addresses/<%= address.id %>/set-default" style="display: inline;">
+                  <button type="submit" class="btn btn-sm btn-outline">جعل افتراضي</button>
+                </form>
+              <% } %>
+              <form method="POST" action="/addresses/<%= address.id %>/delete" style="display: inline;" onsubmit="return confirm('هل أنت متأكد من حذف هذا العنوان؟')">
+                <button type="submit" class="btn btn-sm btn-outline" style="color: var(--danger-color); border-color: var(--danger-color);">حذف</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="card">
+      <div class="card-body text-center py-5">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">📍</div>
+        <h3>لا توجد عناوين مسجلة</h3>
+        <p class="text-muted mb-4">أضف عنوانك الأول لتتمكن من طلب الباقات</p>
+        <button class="btn btn-primary" onclick="document.getElementById('addAddressModal').style.display = 'block'">إضافة عنوان جديد</button>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+<!-- Add Address Modal -->
+<div id="addAddressModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
+  <div class="card animate-slide-up" style="max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto;">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h3 class="card-title" style="margin: 0;">إضافة عنوان جديد</h3>
+      <button onclick="document.getElementById('addAddressModal').style.display = 'none'" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+    </div>
+    <div class="card-body">
+      <form method="POST" action="/addresses">
+        <div class="form-group">
+          <label class="form-label">المحافظة *</label>
+          <select name="governorate_id" class="form-control" required>
+            <option value="">اختر المحافظة</option>
+            <% governorates.forEach(gov => { %>
+              <option value="<%= gov.id %>"><%= gov.name_ar %> - رسوم التوصيل: <%= gov.delivery_fee.toFixed(2) %> JOD</option>
+            <% }); %>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">المنطقة/الحي *</label>
+          <input type="text" name="area" class="form-control" required placeholder="مثال: العبدلي، المدينة الرياضية...">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">اسم الشارع</label>
+          <input type="text" name="street" class="form-control" placeholder="اسم الشارع">
+        </div>
+        
+        <div class="d-flex gap-2">
+          <div class="form-group" style="flex: 1;">
+            <label class="form-label">رقم المبنى</label>
+            <input type="text" name="building_number" class="form-control" placeholder="123">
+          </div>
+          
+          <div class="form-group" style="flex: 1;">
+            <label class="form-label">رقم الشقة</label>
+            <input type="text" name="apartment_number" class="form-control" placeholder="4">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">ملاحظات إضافية</label>
+          <textarea name="notes" class="form-control" rows="3" placeholder="أي ملاحظات إضافية للتوصيل..."></textarea>
+        </div>
+        
+        <div class="form-check mb-4">
+          <input type="checkbox" name="is_default" id="is_default" class="form-check-input" value="1">
+          <label for="is_default" class="form-check-label">اجعل هذا العنوان الافتراضي</label>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">حفظ العنوان</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+`, title: title }) %>

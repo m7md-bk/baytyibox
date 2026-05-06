@@ -1,0 +1,63 @@
+<%- include('../layout', { body: `
+
+<div class="container" style="padding: 3rem 1.5rem;">
+  <h1 class="mb-4">طلباتي</h1>
+  
+  <% if (typeof orders !== 'undefined' && orders.length > 0) { %>
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>رقم الطلب</th>
+            <th>التاريخ</th>
+            <th>الباقة</th>
+            <th>المحافظة</th>
+            <th>المبلغ</th>
+            <th>الحالة</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(order => { %>
+            <tr>
+              <td><strong>#<%= order.order_number %></strong></td>
+              <td><%= new Date(order.created_at).toLocaleDateString('ar-JO') %></td>
+              <td><%= order.subscription_name || '-' %></td>
+              <td><%= order.governorate_name || '-' %></td>
+              <td><strong><%= order.total_amount.toFixed(2) %> JOD</strong></td>
+              <td>
+                <% if (order.status === 'delivered') { %>
+                  <span class="badge badge-success">مكتمل</span>
+                <% } else if (order.status === 'pending') { %>
+                  <span class="badge badge-warning">قيد المعالجة</span>
+                <% } else if (order.status === 'processing') { %>
+                  <span class="badge badge-info">جاري التجهيز</span>
+                <% } else if (order.status === 'out_for_delivery') { %>
+                  <span class="badge badge-primary">في الطريق</span>
+                <% } else if (order.status === 'cancelled') { %>
+                  <span class="badge badge-danger">ملغي</span>
+                <% } else { %>
+                  <span class="badge badge-secondary"><%= order.status %></span>
+                <% } %>
+              </td>
+              <td>
+                <a href="/orders/<%= order.id %>" class="btn btn-sm btn-outline">عرض التفاصيل</a>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <div class="card">
+      <div class="card-body text-center py-5">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">📦</div>
+        <h3>لا توجد طلبات بعد</h3>
+        <p class="text-muted mb-4">ابدأ بالاشتراك في إحدى باقاتنا المميزة</p>
+        <a href="/packages" class="btn btn-primary">تصفح الباقات</a>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+`, title: title }) %>
