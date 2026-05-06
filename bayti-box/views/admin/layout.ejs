@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Bayti Box Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .admin-layout { display: flex; min-height: 100vh; }
+    .admin-sidebar { width: 280px; background: var(--gray-900); color: white; padding: 2rem 1rem; position: fixed; height: 100vh; overflow-y: auto; }
+    .admin-content { flex: 1; margin-right: 280px; background: var(--gray-50); }
+    .admin-nav-link { display: block; padding: 0.75rem 1rem; color: var(--gray-400); border-radius: var(--radius); margin-bottom: 0.5rem; transition: all 0.2s; }
+    .admin-nav-link:hover, .admin-nav-link.active { background: var(--gray-800); color: white; }
+    .admin-header { background: white; padding: 1.5rem 2rem; border-bottom: 1px solid var(--gray-200); display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="text-center mb-4">
+        <h2 style="color: white; font-size: 1.5rem;">🏠 Bayti Box</h2>
+        <p style="color: var(--gray-500); font-size: 0.875rem;">لوحة الإدارة</p>
+      </div>
+      
+      <nav>
+        <a href="/admin/dashboard" class="admin-nav-link <%= typeof page === 'dashboard' ? 'active' : '' %>">📊 لوحة التحكم</a>
+        <a href="/admin/orders" class="admin-nav-link <%= typeof page === 'orders' ? 'active' : '' %>">📦 الطلبات</a>
+        <a href="/admin/products" class="admin-nav-link <%= typeof page === 'products' ? 'active' : '' %>">🛒 المنتجات</a>
+        <a href="/admin/drivers" class="admin-nav-link <%= typeof page === 'drivers' ? 'active' : '' %>">🚗 السواقين</a>
+        <hr style="border-color: var(--gray-700); margin: 1.5rem 0;">
+        <a href="/" class="admin-nav-link">← العودة للموقع</a>
+        <a href="/logout" class="admin-nav-link" style="color: var(--danger-color);">تسجيل خروج</a>
+      </nav>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="admin-content">
+      <header class="admin-header">
+        <h1 style="margin: 0; font-size: 1.5rem;"><%= title %></h1>
+        <div>
+          <span style="color: var(--gray-600);">مرحباً، مدير النظام</span>
+        </div>
+      </header>
+      
+      <div style="padding: 2rem;">
+        <%- body %>
+      </div>
+    </main>
+  </div>
+  
+  <script src="/js/main.js"></script>
+</body>
+</html>

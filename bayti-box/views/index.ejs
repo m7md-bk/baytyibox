@@ -1,0 +1,101 @@
+<%- include('layout', { body: `
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container hero-content">
+    <div class="text-center">
+      <h1>🏠 Bayti Box - راحتك من بيتك</h1>
+      <p>منصة أردنية لاشتراكات احتياجات المنزل الشهرية مع التوصيل لجميع المحافظات</p>
+      <div class="d-flex justify-content-center gap-3">
+        <a href="/packages" class="btn btn-lg" style="background: white; color: var(--primary-color);">تصفح الباقات</a>
+        <a href="/#how-it-works" class="btn btn-lg btn-outline" style="border-color: white; color: white;">كيف يعمل</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+  <div class="container">
+    <h2 class="text-center mb-5">لماذا Bayti Box؟</h2>
+    <div class="features-grid">
+      <% features.forEach(feature => { %>
+        <div class="feature-card card">
+          <div class="feature-icon"><%= feature.icon %></div>
+          <h3 class="feature-title"><%= feature.title %></h3>
+          <p class="feature-description"><%= feature.description %></p>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- Packages Section -->
+<section class="packages-section" style="padding: 5rem 0; background: var(--gray-50);">
+  <div class="container">
+    <h2 class="text-center mb-3">باقاتنا المميزة</h2>
+    <p class="text-center text-muted mb-5" style="max-width: 600px; margin: 0 auto 2rem;">
+      اختر الباقة المناسبة لاحتياجات منزلك ووفر وقتك ومالك
+    </p>
+    
+    <div class="packages-grid">
+      <% subscriptions.forEach(sub => { %>
+        <div class="package-card <%= sub.badge_type === 'popular' ? 'popular' : '' %>">
+          <% if (sub.badge_text_ar) { %>
+            <div class="package-badge badge-<%= sub.badge_type %>"><%= sub.badge_text_ar %></div>
+          <% } %>
+          
+          <div class="package-header">
+            <h3 class="package-name"><%= sub.name_ar %></h3>
+            <div class="package-price"><%= sub.price %> <span>JOD/شهر</span></div>
+            <p class="package-target"><%= sub.target_audience_ar %></p>
+          </div>
+          
+          <div class="package-body">
+            <ul class="package-features">
+              <li><strong><%= sub.deliveries_per_week %></strong> توصيلات مجانية أسبوعياً</li>
+              <li>توفير يصل إلى <strong><%= sub.savings_percentage %>%</strong></li>
+              <li>منتجات عالية الجودة</li>
+              <li>توصيل لباب البيت</li>
+            </ul>
+            
+            <a href="/packages/<%= sub.id %>" class="btn btn-primary btn-block">عرض التفاصيل</a>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+    
+    <div class="text-center mt-5">
+      <a href="/packages" class="btn btn-lg btn-primary">عرض جميع الباقات</a>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="how-it-works">
+  <div class="container">
+    <h2 class="text-center mb-5">كيف يعمل Bayti Box؟</h2>
+    <div class="steps">
+      <% howItWorks.forEach(step => { %>
+        <div class="step-card">
+          <div class="step-number"><%= step.step %></div>
+          <h3 class="step-title"><%= step.title %></h3>
+          <p class="step-description"><%= step.description %></p>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section style="background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); padding: 4rem 0; text-align: center; color: white;">
+  <div class="container">
+    <h2 style="color: white; margin-bottom: 1rem;">جاهز توفر وقتك ومالك؟</h2>
+    <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.25rem;">
+      انضم لمئات العملاء السعداء في الأردن
+    </p>
+    <a href="/register" class="btn btn-lg" style="background: white; color: var(--primary-color);">ابدأ الآن مجاناً</a>
+  </div>
+</section>
+
+`, title: title }) %>

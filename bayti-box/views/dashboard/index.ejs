@@ -1,0 +1,101 @@
+<%- include('../layout', { body: `
+
+<div class="container dashboard">
+  <div class="dashboard-header">
+    <h1>مرحباً، <%= user.full_name %> 👋</h1>
+    <p class="text-muted">لوحة التحكم الخاصة بك</p>
+  </div>
+  
+  <!-- Subscription Stats -->
+  <% if (typeof userSubscription !== 'undefined' && userSubscription) { %>
+    <div class="card mb-4" style="background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white;">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h3 style="color: white; margin-bottom: 0.5rem;"><%= userSubscription.subscription_name %></h3>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 0;">
+              ${userSubscription.price} JOD/شهر • <%= userSubscription.badge_text_ar %>
+            </p>
+          </div>
+          <div class="text-left">
+            <div style="font-size: 2.5rem; font-weight: 800;"><%= deliveriesRemaining %></div>
+            <p style="color: rgba(255,255,255,0.9); margin: 0;">توصيلات متبقية</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="alert alert-warning">
+      <strong>ليس لديك اشتراك نشط!</strong> 
+      <a href="/packages" class="alert-link">تصفح الباقات واشترك الآن</a>
+    </div>
+  <% } %>
+  
+  <!-- Quick Actions -->
+  <div class="stats-grid mb-4">
+    <a href="/packages" class="stat-card card" style="text-decoration: none;">
+      <div class="stat-value">📦</div>
+      <div class="stat-label">تصفح الباقات</div>
+    </a>
+    <a href="/orders" class="stat-card card" style="text-decoration: none;">
+      <div class="stat-value">📋</div>
+      <div class="stat-label">طلباتي</div>
+    </a>
+    <a href="/profile" class="stat-card card" style="text-decoration: none;">
+      <div class="stat-value">👤</div>
+      <div class="stat-label">حسابي</div>
+    </a>
+    <a href="/addresses" class="stat-card card" style="text-decoration: none;">
+      <div class="stat-value">📍</div>
+      <div class="stat-label">عناويني</div>
+    </a>
+  </div>
+  
+  <!-- Recent Orders -->
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h3 class="card-title" style="margin: 0;">الطلبات الأخيرة</h3>
+      <a href="/orders" class="btn btn-sm btn-outline">عرض الكل</a>
+    </div>
+    <div class="card-body">
+      <% if (typeof recentOrders !== 'undefined' && recentOrders.length > 0) { %>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>رقم الطلب</th>
+                <th>التاريخ</th>
+                <th>المبلغ</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% recentOrders.forEach(order => { %>
+                <tr>
+                  <td><a href="/orders/<%= order.id %>">#<%= order.order_number %></a></td>
+                  <td><%= new Date(order.created_at).toLocaleDateString('ar-JO') %></td>
+                  <td><%= order.total_amount %> JOD</td>
+                  <td>
+                    <% if (order.status === 'delivered') { %>
+                      <span class="badge badge-success">مكتمل</span>
+                    <% } else if (order.status === 'pending') { %>
+                      <span class="badge badge-warning">قيد المعالجة</span>
+                    <% } else if (order.status === 'out_for_delivery') { %>
+                      <span class="badge badge-info">في الطريق</span>
+                    <% } else { %>
+                      <span class="badge badge-primary"><%= order.status %></span>
+                    <% } %>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <p class="text-center text-muted py-4">لا توجد طلبات بعد</p>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+`, title: title }) %>

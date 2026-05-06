@@ -1,0 +1,78 @@
+<%- include('layout', { body: `
+
+<!-- Stats Grid -->
+<div class="stats-grid mb-4">
+  <div class="stat-card">
+    <div class="stat-value"><%= stats.totalUsers %></div>
+    <div class="stat-label">إجمالي العملاء</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= stats.activeSubscriptions %></div>
+    <div class="stat-label">الاشتراكات النشطة</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= stats.totalOrders %></div>
+    <div class="stat-label">إجمالي الطلبات</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= stats.totalDrivers %></div>
+    <div class="stat-label">السواقين</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value" style="color: var(--secondary-color);"><%= stats.revenue.toFixed(2) %> JOD</div>
+    <div class="stat-label">الإيرادات</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value" style="color: var(--warning-color);"><%= stats.pendingOrders %></div>
+    <div class="stat-label">طلبات قيد المعالجة</div>
+  </div>
+</div>
+
+<!-- Recent Orders -->
+<div class="card">
+  <div class="card-header">
+    <h3 class="card-title" style="margin: 0;">آخر الطلبات</h3>
+  </div>
+  <div class="card-body">
+    <% if (recentOrders.length > 0) { %>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>رقم الطلب</th>
+              <th>العميل</th>
+              <th>الباقة</th>
+              <th>المبلغ</th>
+              <th>الحالة</th>
+              <th>التاريخ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% recentOrders.forEach(order => { %>
+              <tr>
+                <td><a href="/admin/orders/<%= order.id %>">#<%= order.order_number %></a></td>
+                <td><%= order.customer_name %></td>
+                <td><%= order.subscription_name || '-' %></td>
+                <td><strong><%= order.total_amount.toFixed(2) %> JOD</strong></td>
+                <td>
+                  <% if (order.status === 'delivered') { %>
+                    <span class="badge badge-success">مكتمل</span>
+                  <% } else if (order.status === 'pending') { %>
+                    <span class="badge badge-warning">قيد المعالجة</span>
+                  <% } else { %>
+                    <span class="badge badge-info"><%= order.status %></span>
+                  <% } %>
+                </td>
+                <td><%= new Date(order.created_at).toLocaleDateString('ar-JO') %></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <p class="text-center text-muted py-4">لا توجد طلبات بعد</p>
+    <% } %>
+  </div>
+</div>
+
+`, title: title, page: 'dashboard' }) %>

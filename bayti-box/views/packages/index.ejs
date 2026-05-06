@@ -1,0 +1,37 @@
+<%- include('../layout', { body: `
+
+<div class="container" style="padding: 3rem 1.5rem;">
+  <h1 class="mb-4">الباقات المتاحة</h1>
+  
+  <div class="packages-grid">
+    <% subscriptions.forEach(sub => { %>
+      <div class="package-card <%= sub.badge_type === 'popular' ? 'popular' : '' %>">
+        <% if (sub.badge_text_ar) { %>
+          <div class="package-badge badge-<%= sub.badge_type %>"><%= sub.badge_text_ar %></div>
+        <% } %>
+        
+        <div class="package-header">
+          <h3 class="package-name"><%= sub.name_ar %></h3>
+          <div class="package-price"><%= sub.price %> <span>JOD/شهر</span></div>
+          <p class="package-target"><%= sub.target_audience_ar %></p>
+        </div>
+        
+        <div class="package-body">
+          <p style="color: var(--gray-600); margin-bottom: 1.5rem;"><%= sub.description_ar %></p>
+          
+          <ul class="package-features">
+            <li><strong><%= sub.deliveries_per_week %></strong> توصيلات مجانية أسبوعياً</li>
+            <li>توفير يصل إلى <strong><%= sub.savings_percentage %>%</strong></li>
+            <li>منتجات عالية الجودة</li>
+            <li>إمكانية التخصيص</li>
+            <li>توصيل لباب البيت</li>
+          </ul>
+          
+          <a href="/packages/<%= sub.id %>" class="btn btn-primary btn-block">عرض التفاصيل والاشتراك</a>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</div>
+
+`, title: title }) %>
